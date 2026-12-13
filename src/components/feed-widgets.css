@@ -1,0 +1,45 @@
+.hwc-feed-unread { min-width: 0; padding: 0 0 20px; border-bottom: 1px solid var(--line); }
+.hwc-feed-widget-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.hwc-feed-widget-heading h2 { color: var(--muted); font: 600 13px/1.4 var(--font); letter-spacing: 0; }
+.hwc-feed-widget-heading a { display: inline-flex; align-items: center; gap: 3px; min-height: 28px; font-size: 12px; font-weight: 600; }
+.hwc-feed-widget-heading a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.hwc-feed-unread-list { display: flex; gap: 17px; margin: 0; padding: 7px 7px 8px; overflow-x: auto; overscroll-behavior-x: contain; list-style: none; scrollbar-width: thin; }
+.hwc-feed-unread-list > li { flex: 0 0 69px; min-width: 0; }
+.hwc-feed-unread-chat { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 2px 0; border-radius: 3px; }
+.hwc-feed-unread-portrait { position: relative; display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 50%; }
+.hwc-feed-unread-portrait .avatar, .hwc-feed-chat-portrait { display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 50%; font-size: 19px; overflow: hidden; }
+.hwc-feed-chat-portrait { color: var(--text); background: var(--surface-2); }
+.hwc-feed-chat-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hwc-feed-unread-badge { position: absolute; top: -3px; right: -5px; display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 5px; border: 2px solid var(--bg); border-radius: 12px; background: #c72b42; color: #fff; font-size: 11px; line-height: 1; font-weight: 700; }
+.hwc-feed-unread-name { display: block; width: 74px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font-size: 12px; line-height: 1.5; }
+.hwc-feed-unread-chat:hover .hwc-feed-unread-name { text-decoration: underline; text-underline-offset: 3px; }
+.hwc-feed-unread-empty { color: var(--muted); padding: 9px 0 4px; font-size: 13px; }
+.hwc-feed-sidebar { min-width: 0; padding-top: 7px; }
+.hwc-feed-account { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 30px; }
+.hwc-feed-account-person { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.hwc-feed-account-person strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.hwc-feed-account-person .avatar { width: 46px; height: 46px; }
+.hwc-feed-invite-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 0 4px 7px; font-size: 12px; font-weight: 650; }
+.hwc-feed-invite-link:hover { color: var(--purple); }
+:root[data-theme=dark] .hwc-feed-invite-link:hover { color: #c89aff; }
+.hwc-feed-circles .hwc-feed-widget-heading { margin-bottom: 9px; }
+.hwc-feed-circle-list { display: grid; gap: 5px; }
+.hwc-feed-circle { display: flex; align-items: center; gap: 12px; width: 100%; padding: 7px 2px; min-height: 54px; text-align: left; border-radius: 5px; }
+.hwc-feed-circle:hover { background: var(--surface-2); }
+.hwc-feed-circle-mark { display: grid; place-items: center; flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%; color: var(--muted); background: var(--surface-2); font-size: 14px; font-weight: 650; }
+.hwc-feed-circle.active .hwc-feed-circle-mark { color: #233518; background: var(--lime); }
+.hwc-feed-circle-copy { display: grid; flex: 1; min-width: 0; gap: 1px; }
+.hwc-feed-circle-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.hwc-feed-circle-copy small { font-size: 12px; }
+.hwc-feed-circle > .icon { color: var(--muted); }
+.hwc-feed-circle.active > .icon { color: var(--text); }
+.hwc-feed-circles-empty { margin-top: 9px; color: var(--muted); font-size: 12px; }
+.hwc-feed-sidebar-note { display: flex; align-items: center; gap: 6px; margin-top: 27px; color: var(--muted); font-size: 11px; }
+@media (max-width: 950px) { .hwc-feed-sidebar { display: none; } }
+@media (max-width: 560px) {
+    .hwc-feed-unread { padding-bottom: 14px; }
+    .hwc-feed-widget-heading { margin-bottom: 9px; }
+    .hwc-feed-unread-list { gap: 13px; }
+    .hwc-feed-unread-list > li { flex-basis: 65px; }
+    .hwc-feed-unread-portrait .avatar, .hwc-feed-chat-portrait { width: 54px; height: 54px; }
+}

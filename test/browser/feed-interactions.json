@@ -1,0 +1,187 @@
+{
+  "browser": {
+    "mode": "launch",
+    "executable_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "headless": true
+  },
+  "start_url": {
+    "url": "http://127.0.0.1:4197/"
+  },
+  "environment": {
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "color_scheme": "light"
+  },
+  "actions": [
+    {
+      "step_id": "local-demo",
+      "action": "click",
+      "timeout_ms": 6000,
+      "locator": {
+        "kind": "role",
+        "role": "button",
+        "name": "Explore the local demo"
+      }
+    },
+    {
+      "step_id": "unread-ready",
+      "action": "wait_for",
+      "timeout_ms": 6000,
+      "locator": {
+        "kind": "css",
+        "selector": ".hwc-feed-unread a[href=\"/chats/chat-mia\"]"
+      },
+      "state": "visible"
+    },
+    {
+      "step_id": "open-unread-chat",
+      "action": "click",
+      "timeout_ms": 6000,
+      "locator": {
+        "kind": "css",
+        "selector": ".hwc-feed-unread a[href=\"/chats/chat-mia\"]"
+      }
+    },
+    {
+      "step_id": "chat-ready",
+      "action": "wait_for",
+      "timeout_ms": 6000,
+      "locator": {
+        "kind": "css",
+        "selector": ".chat-composer"
+      },
+      "state": "visible"
+    },
+    {
+      "step_id": "back-to-feed",
+      "action": "click",
+      "timeout_ms": 6000,
+      "locator": {
+        "kind": "css",
+        "selector": ".hwc-wordmark"
+      }
+    },
+    {
+      "step_id": "read-badge-cleared",
+      "action": "wait_for",
+      "timeout_ms": 6000,
+      "locator": {
+        "kind": "css",
+        "selector": ".hwc-feed-unread a[href=\"/chats/chat-mia\"]"
+      },
+      "state": "detached"
+    },
+    {
+      "step_id": "family-circle",
+      "action": "click",
+      "timeout_ms": 6000,
+      "locator": {
+        "kind": "role",
+        "role": "button",
+        "name": "Family 2 people"
+      }
+    },
+    {
+      "step_id": "family-post-visible",
+      "action": "wait_for",
+      "timeout_ms": 6000,
+      "locator": {
+        "kind": "css",
+        "selector": ".post-person[href=\"/profile/emma\"]"
+      },
+      "state": "visible"
+    },
+    {
+      "step_id": "friend-post-excluded",
+      "action": "wait_for",
+      "timeout_ms": 6000,
+      "locator": {
+        "kind": "css",
+        "selector": ".post-person[href=\"/profile/mia\"]"
+      },
+      "state": "detached"
+    },
+    {
+      "step_id": "invite-open",
+      "action": "click",
+      "timeout_ms": 6000,
+      "locator": {
+        "kind": "role",
+        "role": "button",
+        "name": "Create an invitation link or QR code"
+      }
+    },
+    {
+      "step_id": "create-invite",
+      "action": "click",
+      "timeout_ms": 6000,
+      "locator": {
+        "kind": "role",
+        "role": "button",
+        "name": "Create invitation"
+      }
+    },
+    {
+      "step_id": "qr-ready",
+      "action": "wait_for",
+      "timeout_ms": 6000,
+      "locator": {
+        "kind": "css",
+        "selector": ".qr-code svg"
+      },
+      "state": "visible"
+    },
+    {
+      "step_id": "invite-link-ready",
+      "action": "wait_for",
+      "timeout_ms": 6000,
+      "locator": {
+        "kind": "css",
+        "selector": ".invite-result input[readonly]"
+      },
+      "state": "visible"
+    },
+    {
+      "step_id": "close-invite",
+      "action": "click",
+      "timeout_ms": 6000,
+      "locator": {
+        "kind": "role",
+        "role": "button",
+        "name": "Close dialog"
+      }
+    },
+    {
+      "step_id": "create-post",
+      "action": "click",
+      "timeout_ms": 6000,
+      "locator": {
+        "kind": "role",
+        "role": "button",
+        "name": "Create a post"
+      }
+    },
+    {
+      "step_id": "audience-ready",
+      "action": "wait_for",
+      "timeout_ms": 6000,
+      "locator": {
+        "kind": "css",
+        "selector": ".post-composer"
+      },
+      "state": "visible"
+    }
+  ],
+  "capture": {
+    "at_end": [
+      "url",
+      "accessibility",
+      "screenshot"
+    ],
+    "events": [
+      "page-errors"
+    ]
+  }
+}

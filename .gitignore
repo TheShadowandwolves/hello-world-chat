@@ -1,5 +1,7 @@
 node_modules/
 data/
+dist/
+.test-cache/
 .env
 *.log
 coverage/

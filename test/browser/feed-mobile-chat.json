@@ -1,0 +1,86 @@
+{
+  "browser": {
+    "mode": "launch",
+    "executable_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "headless": true
+  },
+  "start_url": {
+    "url": "http://127.0.0.1:4197/"
+  },
+  "environment": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "color_scheme": "light"
+  },
+  "actions": [
+    {
+      "step_id": "local-demo",
+      "action": "click",
+      "locator": {
+        "kind": "role",
+        "role": "button",
+        "name": "Explore the local demo"
+      },
+      "timeout_ms": 6000
+    },
+    {
+      "step_id": "circle-filter",
+      "action": "select_option",
+      "locator": {
+        "kind": "css",
+        "selector": "select[aria-label=\"Filter feed\"]"
+      },
+      "value": {
+        "source": "literal",
+        "value": "[\"circle\",\"Family\"]"
+      },
+      "timeout_ms": 6000
+    },
+    {
+      "step_id": "family-post",
+      "action": "wait_for",
+      "locator": {
+        "kind": "css",
+        "selector": ".post-person[href=\"/profile/emma\"]"
+      },
+      "state": "visible",
+      "timeout_ms": 6000
+    },
+    {
+      "step_id": "open-family-messages",
+      "action": "click",
+      "locator": {
+        "kind": "css",
+        "selector": ".hwc-feed-unread a[href=\"/chats/chat-family\"]"
+      },
+      "timeout_ms": 6000
+    },
+    {
+      "step_id": "chat-composer",
+      "action": "wait_for",
+      "locator": {
+        "kind": "css",
+        "selector": ".chat-composer"
+      },
+      "state": "visible",
+      "timeout_ms": 6000
+    },
+    {
+      "step_id": "settle",
+      "action": "wait_for_timeout",
+      "duration_ms": 350
+    }
+  ],
+  "capture": {
+    "at_end": [
+      "screenshot",
+      "accessibility",
+      "url"
+    ],
+    "events": [
+      "page-errors"
+    ]
+  }
+}

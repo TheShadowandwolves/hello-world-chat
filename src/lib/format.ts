@@ -1,0 +1,3 @@
+export function relative(value: string) { const n = Math.max(0, Math.floor((Date.now() - new Date(value).getTime()) / 60000)); return n < 1 ? 'Just now' : n < 60 ? `${n}m` : n < 1440 ? `${Math.floor(n / 60)}h` : new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric' }).format(new Date(value)); }
+export function clock(value: string) { return new Intl.DateTimeFormat('en', { hour: '2-digit', minute: '2-digit' }).format(new Date(value)); }
+export function dateLabel(value: string) { return new Date(value).toDateString() === new Date().toDateString() ? 'Today' : new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(value)); }

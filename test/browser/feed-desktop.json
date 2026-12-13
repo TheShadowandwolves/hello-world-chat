@@ -1,0 +1,55 @@
+{
+  "browser": {
+    "mode": "launch",
+    "executable_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "headless": true
+  },
+  "start_url": {
+    "url": "http://127.0.0.1:4197/"
+  },
+  "environment": {
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "color_scheme": "light",
+    "timezone": "Europe/Zurich"
+  },
+  "actions": [
+    {
+      "step_id": "local-demo",
+      "action": "click",
+      "locator": {
+        "kind": "role",
+        "role": "button",
+        "name": "Explore the local demo"
+      },
+      "timeout_ms": 5000
+    },
+    {
+      "step_id": "feed-ready",
+      "action": "wait_for",
+      "locator": {
+        "kind": "css",
+        "selector": ".feed-layout"
+      },
+      "state": "visible",
+      "timeout_ms": 5000
+    },
+    {
+      "step_id": "settle",
+      "action": "wait_for_timeout",
+      "duration_ms": 400
+    }
+  ],
+  "capture": {
+    "at_end": [
+      "url",
+      "accessibility",
+      "screenshot"
+    ],
+    "events": [
+      "page-errors"
+    ]
+  }
+}

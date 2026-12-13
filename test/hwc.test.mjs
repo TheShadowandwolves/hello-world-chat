@@ -96,6 +96,10 @@ test('adult content cannot be created by an unverified adult or child',async()=>
 });
 test('trusted adult flags never expose restricted posts, threads or files to unverified or minor accounts, even family',async()=>{
   db.prepare("UPDATE users SET adult_verified=1 WHERE id IN ('mia','noah','leo')").run();
+  // Trusted verification and explicit adult consent are separate requirements.
+  assert.equal((await request('/api/preferences',{adultOptIn:true},mia)).status,200);
+  assert.equal((await request('/api/preferences',{adultOptIn:true},noah)).status,200);
+  assert.equal((await request('/api/preferences',{adultOptIn:true},leo)).status,403);
   // Explicitly connect the minor as family to prove family never overrides the restriction.
   db.prepare("INSERT INTO contacts VALUES('mia','leo','Family')").run();
   const file=Buffer.from([137,80,78,71,13,10,26,10,0,0,0,0]);
@@ -144,7 +148,7 @@ test('reports persist locally, invalid uploads fail and master instructions stay
   const r=await request('/api/reports',{targetType:'post',targetId:'p-hike',reason:'Test moderation report'},leib);assert.equal(r.status,201);assert.match(r.body.notice,/no staffed moderation/);assert.equal(db.prepare('SELECT reason FROM reports WHERE id=?').get(r.body.id).reason,'Test moderation report');
   const fake=await fetch(origin+'/api/media',{method:'POST',headers:{Cookie:leib,'Content-Type':'image/png'},body:'This is not a PNG image'});assert.equal(fake.status,400);
   const script=await fetch(origin+'/api/media',{method:'POST',headers:{Cookie:leib,'Content-Type':'image/svg+xml'},body:'<svg onload="alert(1)"/>'});assert.equal(script.status,400);
-  assert.ok(readFileSync(join(root,'MASTER_INSTRUCTIONS.md'),'utf8').length<8000);
+  assert.ok(readFileSync(join(root,'MASTER_INSTRUCTIONS.md'),'utf8').length<8000);assert.ok(readFileSync(join(root,'AGENTS.md'),'utf8').length<8000);
   const bootstrap=(await request('/api/bootstrap',undefined,leib)).body;assert.ok(bootstrap.contacts.every(c=>!('email' in c)&&!('dob' in c)&&!('password' in c)));
 });
 test('the QR encoder matches an independently verified reference matrix',()=>{
